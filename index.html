@@ -445,6 +445,16 @@ $("date").value=todayJalali();
 updateMonths();
 render();
 </script>
+ 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Offline mode enabled"))
+      .catch(error => console.error("SW error:", error));
+  });
+}
+</script>
 </body>
 </html>
 https://github.com/king-cha/hesabdar-personal
