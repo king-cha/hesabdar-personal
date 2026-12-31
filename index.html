@@ -2,10 +2,13 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#123b32">
+<meta name="description" content="مدیریت درآمد و هزینه‌های شخصی">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>حسابدار شخصی</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f5f4;color:#20332e;font-family:Tahoma,Arial,sans-serif}
@@ -13,13 +16,13 @@ header{background:#123b32;color:white;padding:25px 18px;border-radius:0 0 24px 2
 header h1{margin:0 0 8px;font-size:23px}
 header p{margin:0;color:#c9ded7;font-size:13px}
 main{max-width:700px;margin:auto;padding:16px}
+h2{font-size:16px;margin:20px 0 12px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card{background:white;border-radius:15px;padding:15px;box-shadow:0 2px 8px #0000000a;min-width:0}
 .card small{color:#71817b;font-size:12px}
 .card strong{display:block;margin-top:10px;font-size:16px;overflow-wrap:anywhere}
 .green{color:#16845b}.red{color:#d34d4d}.dark{color:#123b32}
 section{background:white;padding:17px;border-radius:17px;margin-top:15px}
-h2{font-size:16px;margin:0 0 15px}
 label{display:block;font-size:13px;margin:12px 0 6px}
 input,select,button{width:100%;padding:12px;border:1px solid #dce5e1;border-radius:10px;font-family:inherit;font-size:14px;background:white}
 button{background:#176b53;color:white;border:0;font-weight:bold;margin-top:14px;cursor:pointer}
@@ -35,33 +38,55 @@ button.edit{background:#edf3ff;color:#315caa}
 .empty{text-align:center;color:#89958f;padding:20px 0;font-size:13px}
 .bar{height:9px;background:#e8efec;border-radius:10px;overflow:hidden;margin-top:8px}
 .bar span{display:block;height:100%;background:#22966d;border-radius:10px}
-.notice{background:#fff6df;color:#795b18;padding:11px;border-radius:10px;font-size:12px;line-height:1.9;margin-bottom:12px}
+.notice{background:#fff6df;color:#795b18;padding:11px;border-radius:10px;font-size:12px;line-height:1.9}
+.status{font-size:12px;color:#d8eee5;margin-top:10px}
 footer{text-align:center;color:#91a09a;font-size:11px;padding:25px}
 </style>
 </head>
+
 <body>
 <header>
 <h1>حسابدار شخصی</h1>
 <p>مدیریت درآمد، موجودی حساب‌ها و هزینه‌ها</p>
+<div class="status" id="connectionStatus">در حال بررسی وضعیت اتصال...</div>
 </header>
 
 <main>
+
 <h2>موجودی حساب‌ها</h2>
 <div class="cards">
-<div class="card"><small>موجودی بانک ملی</small><strong class="green" id="melliBalance">۰</strong></div>
-<div class="card"><small>موجودی بانک صادرات</small><strong class="green" id="saderatBalance">۰</strong></div>
-<div class="card" style="grid-column:span 2"><small>کل موجودی حساب‌ها</small><strong class="dark" id="totalBalance">۰</strong></div>
+<div class="card">
+<small>موجودی بانک ملی</small>
+<strong class="green" id="melliBalance">۰</strong>
+</div>
+<div class="card">
+<small>موجودی بانک صادرات</small>
+<strong class="green" id="saderatBalance">۰</strong>
+</div>
+<div class="card" style="grid-column:span 2">
+<small>کل موجودی حساب‌ها</small>
+<strong class="dark" id="totalBalance">۰</strong>
+</div>
 </div>
 
-<h2 style="margin:20px 0 12px">گزارش هزینه‌ها</h2>
+<h2>گزارش هزینه‌ها</h2>
 <div class="cards">
-<div class="card"><small>هزینه امروز</small><strong class="red" id="todayExpense">۰</strong></div>
-<div class="card"><small>هزینه ماه جاری</small><strong class="red" id="monthExpense">۰</strong></div>
-<div class="card" style="grid-column:span 2"><small>کل هزینه‌ها</small><strong class="red" id="allExpense">۰</strong></div>
+<div class="card">
+<small>هزینه امروز</small>
+<strong class="red" id="todayExpense">۰</strong>
+</div>
+<div class="card">
+<small>هزینه ماه جاری</small>
+<strong class="red" id="monthExpense">۰</strong>
+</div>
+<div class="card" style="grid-column:span 2">
+<small>کل هزینه‌ها</small>
+<strong class="red" id="allExpense">۰</strong>
+</div>
 </div>
 
 <section>
-<h2>ثبت تراکنش</h2>
+<h2 style="margin-top:0">ثبت تراکنش جدید</h2>
 
 <label>نوع تراکنش</label>
 <select id="kind" onchange="changeKind()">
@@ -78,7 +103,7 @@ footer{text-align:center;color:#91a09a;font-size:11px;padding:25px}
 </div>
 
 <div id="expenseBox" style="display:none">
-<label>بانک پرداخت‌کننده هزینه</label>
+<label>بانک پرداخت‌کننده</label>
 <select id="expenseBank">
 <option value="">انتخاب بانک</option>
 <option value="ملی">بانک ملی</option>
@@ -97,186 +122,175 @@ footer{text-align:center;color:#91a09a;font-size:11px;padding:25px}
 </div>
 
 <label>مبلغ به تومان</label>
-<input id="amount" type="text" inputmode="numeric" placeholder="مثلاً 23.300.000" oninput="formatAmount(this)">
+<input id="amount" type="text" inputmode="numeric"
+placeholder="مثلاً 23.300.000" oninput="formatAmount(this)">
 
-<label>تاریخ شمسی (سال/ماه/روز)</label>
-<input id="date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۱۰/۱۰">
+<label>تاریخ شمسی</label>
+<input id="date" type="text" inputmode="numeric"
+placeholder="۱۴۰۵/۱۰/۱۰">
 
 <label>توضیحات</label>
 <input id="note" type="text" placeholder="توضیحات اختیاری">
 
-<button onclick="saveTransaction()" id="saveBtn">ثبت تراکنش</button>
+<button id="saveBtn" onclick="saveTransaction()">ثبت تراکنش</button>
 <button class="secondary" id="cancelEdit" onclick="cancelEdit()" style="display:none">لغو ویرایش</button>
 </section>
 
 <section>
-<h2>گزارش ماهانه</h2>
+<h2 style="margin-top:0">گزارش ماهانه</h2>
 <label>انتخاب ماه</label>
 <select id="monthFilter" onchange="render()">
 <option value="all">همه ماه‌ها</option>
 </select>
+
 <div class="row">
-<div><small>درآمد ماه</small><strong class="green" id="monthIncome">۰</strong></div>
-<div><small>هزینه ماه</small><strong class="red" id="filteredExpense">۰</strong></div>
+<div>
+<small>درآمد ماه</small>
+<strong class="green" id="monthIncome">۰</strong>
 </div>
+<div>
+<small>هزینه ماه</small>
+<strong class="red" id="filteredExpense">۰</strong>
+</div>
+</div>
+
 <label>درآمد بانک ملی</label>
 <strong id="melliIncome">۰</strong>
 <div class="bar"><span id="melliBar"></span></div>
+
 <label>درآمد بانک صادرات</label>
 <strong id="saderatIncome">۰</strong>
 <div class="bar"><span id="saderatBar"></span></div>
 </section>
 
 <section>
-<h2>تاریخچه تراکنش‌ها</h2>
+<h2 style="margin-top:0">تاریخچه تراکنش‌ها</h2>
 <div id="legacyNotice"></div>
 <div id="transactions"></div>
 </section>
 
-<footer>حسابدار شخصی | اطلاعات در حافظه مرورگر ذخیره می‌شود</footer>
+<footer>حسابدار شخصی | اطلاعات در حافظه همین دستگاه ذخیره می‌شود</footer>
 </main>
 
 <script>
-const $=id=>document.getElementById(id);
+"use strict";
 
-let data=[];
-try{
- const saved=JSON.parse(localStorage.getItem("hesabdar_data")||"[]");
- data=Array.isArray(saved)?saved:[];
-}catch(e){
- data=[];
+const $ = id => document.getElementById(id);
+
+let data = [];
+let editingId = null;
+
+try {
+ const saved = JSON.parse(localStorage.getItem("hesabdar_data") || "[]");
+ data = Array.isArray(saved) ? saved : [];
+} catch(e) {
+ data = [];
 }
 
-let editingId=null;
-
-function digits(value){
+function digits(value) {
  return String(value)
  .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 }
 
-function money(n){
- return Number(n||0).toLocaleString("en-US").replace(/,/g,".")+" تومان";
+function money(n) {
+ return Number(n || 0).toLocaleString("en-US").replace(/,/g,".") + " تومان";
 }
 
-function formatAmount(el){
- const v=digits(el.value).replace(/[^0-9]/g,"");
- el.value=v?Number(v).toLocaleString("en-US").replace(/,/g,"."):"";
+function formatAmount(el) {
+ const v = digits(el.value).replace(/[^0-9]/g,"");
+ el.value = v ? Number(v).toLocaleString("en-US").replace(/,/g,".") : "";
 }
 
-function jalaliParts(date){
- const parts=new Intl.DateTimeFormat("en-US-u-ca-persian",{
+function todayJalali() {
+ const parts = new Intl.DateTimeFormat("en-US-u-ca-persian",{
   year:"numeric",month:"2-digit",day:"2-digit"
- }).formatToParts(date);
- return {
-  year:Number(parts.find(x=>x.type==="year").value),
-  month:Number(parts.find(x=>x.type==="month").value),
-  day:Number(parts.find(x=>x.type==="day").value)
- };
+ }).formatToParts(new Date());
+
+ const get = type => Number(parts.find(x=>x.type===type).value);
+
+ return get("year") + "/" +
+ String(get("month")).padStart(2,"0") + "/" +
+ String(get("day")).padStart(2,"0");
 }
 
-function todayJalali(){
- const p=jalaliParts(new Date());
- return p.year+"/"+String(p.month).padStart(2,"0")+"/"+String(p.day).padStart(2,"0");
+function normalizeDate(value) {
+ const a = digits(value).trim().split(/[\/\-]/).map(Number);
+
+ if(a.length !== 3 || a.some(x=>!Number.isInteger(x))) return null;
+
+ const [year,month,day] = a;
+
+ if(year < 1300 || year > 1500 || month < 1 || month > 12 || day < 1) return null;
+
+ const maxDay = month <= 6 ? 31 : month <= 11 ? 30 : 30;
+
+ if(day > maxDay) return null;
+
+ return String(year).padStart(4,"0") + "/" +
+ String(month).padStart(2,"0") + "/" +
+ String(day).padStart(2,"0");
 }
 
-function jalaliToDate(value){
- const a=digits(value).trim().split(/[\/\-]/).map(Number);
-
- if(a.length!==3||a.some(x=>!Number.isInteger(x)))return null;
-
- const [jy,jm,jd]=a;
-
- if(jy<1300||jy>1500||jm<1||jm>12||jd<1||jd>31)return null;
-
- let start=null;
-
- for(let day=19;day<=22;day++){
-  const d=new Date(Date.UTC(jy+621,2,day,12));
-  const p=jalaliParts(d);
-  if(p.year===jy&&p.month===1&&p.day===1){
-   start=d;
-   break;
-  }
- }
-
- if(!start)return null;
-
- const dayOfYear=jm<=6
-  ?(jm-1)*31+(jd-1)
-  :186+(jm-7)*30+(jd-1);
-
- const result=new Date(start.getTime()+dayOfYear*86400000);
- const p=jalaliParts(result);
-
- if(p.year!==jy||p.month!==jm||p.day!==jd)return null;
-
- return result.toISOString().slice(0,10);
+function monthKey(date) {
+ return date ? String(date).slice(0,7) : "";
 }
 
-function dateToJalali(date){
- if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return "نامشخص";
- const p=jalaliParts(new Date(date+"T12:00:00"));
- return p.year+"/"+String(p.month).padStart(2,"0")+"/"+String(p.day).padStart(2,"0");
-}
-
-function monthKey(date){
- if(!date)return "";
- const p=jalaliParts(new Date(date+"T12:00:00"));
- return p.year+"/"+String(p.month).padStart(2,"0");
-}
-
-function normalizeBank(bank){
- const b=String(bank||"");
- if(b.includes("ملی"))return "ملی";
- if(b.includes("صادرات"))return "صادرات";
+function normalizeBank(bank) {
+ const b = String(bank || "");
+ if(b.includes("ملی")) return "ملی";
+ if(b.includes("صادرات")) return "صادرات";
  return "";
 }
 
-function save(){
- localStorage.setItem("hesabdar_data",JSON.stringify(data));
+function save() {
+ try {
+  localStorage.setItem("hesabdar_data",JSON.stringify(data));
+ } catch(e) {
+  alert("ذخیره اطلاعات انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید.");
+ }
 }
 
-function changeKind(){
- const income=$("kind").value==="income";
- $("bankBox").style.display=income?"block":"none";
- $("expenseBox").style.display=income?"none":"block";
+function changeKind() {
+ const income = $("kind").value === "income";
+ $("bankBox").style.display = income ? "block" : "none";
+ $("expenseBox").style.display = income ? "none" : "block";
 }
 
-function saveTransaction(){
- const amount=Number(digits($("amount").value).replace(/[^0-9]/g,""));
- const date=jalaliToDate($("date").value);
- const kind=$("kind").value;
- const bank=kind==="income"?$("bank").value:$("expenseBank").value;
+function saveTransaction() {
+ const amount = Number(digits($("amount").value).replace(/[^0-9]/g,""));
+ const date = normalizeDate($("date").value);
+ const kind = $("kind").value;
+ const bank = kind === "income" ? $("bank").value : $("expenseBank").value;
 
- if(!amount||amount<1){
+ if(!amount || amount < 1) {
   alert("مبلغ را درست وارد کنید.");
   return;
  }
 
- if(!date){
+ if(!date) {
   alert("تاریخ شمسی معتبر نیست. نمونه: ۱۴۰۵/۱۰/۱۰");
   return;
  }
 
- if(!bank){
-  alert("لطفاً بانک مربوط به تراکنش را انتخاب کنید.");
+ if(!bank) {
+  alert("لطفاً بانک را انتخاب کنید.");
   return;
  }
 
- const item={
-  id:editingId!==null?editingId:Date.now(),
-  kind:kind,
-  amount:amount,
-  date:date,
-  bank:bank,
-  category:kind==="expense"?$("category").value:"",
-  note:$("note").value.trim()
+ const item = {
+  id: editingId !== null ? editingId : Date.now(),
+  kind,
+  amount,
+  date,
+  bank,
+  category: kind === "expense" ? $("category").value : "",
+  note: $("note").value.trim()
  };
 
- if(editingId!==null){
-  data=data.map(x=>String(x.id)===String(editingId)?item:x);
- }else{
+ if(editingId !== null) {
+  data = data.map(x=>String(x.id)===String(editingId)?item:x);
+ } else {
   data.push(item);
  }
 
@@ -286,175 +300,189 @@ function saveTransaction(){
  render();
 }
 
-function cancelEdit(){
- editingId=null;
- $("amount").value="";
- $("note").value="";
- $("date").value=todayJalali();
- $("kind").value="income";
- $("bank").value="ملی";
- $("expenseBank").value="";
+function cancelEdit() {
+ editingId = null;
+ $("amount").value = "";
+ $("note").value = "";
+ $("date").value = todayJalali();
+ $("kind").value = "income";
+ $("bank").value = "ملی";
+ $("expenseBank").value = "";
  changeKind();
- $("saveBtn").textContent="ثبت تراکنش";
- $("cancelEdit").style.display="none";
+ $("saveBtn").textContent = "ثبت تراکنش";
+ $("cancelEdit").style.display = "none";
 }
 
-function editTransaction(id){
- const x=data.find(t=>String(t.id)===String(id));
- if(!x)return;
+function editTransaction(id) {
+ const x = data.find(t=>String(t.id)===String(id));
+ if(!x) return;
 
- editingId=x.id;
- $("kind").value=x.kind;
+ editingId = x.id;
+ $("kind").value = x.kind;
  changeKind();
- $("amount").value=Number(x.amount).toLocaleString("en-US").replace(/,/g,".");
- $("date").value=dateToJalali(x.date);
- $("note").value=x.note||"";
 
- if(x.kind==="income"){
-  $("bank").value=normalizeBank(x.bank)||"ملی";
- }else{
-  $("expenseBank").value=normalizeBank(x.bank);
-  $("category").value=x.category||"سایر";
+ $("amount").value = Number(x.amount).toLocaleString("en-US").replace(/,/g,".");
+ $("date").value = x.date || "";
+ $("note").value = x.note || "";
+
+ if(x.kind === "income") {
+  $("bank").value = normalizeBank(x.bank) || "ملی";
+ } else {
+  $("expenseBank").value = normalizeBank(x.bank);
+  $("category").value = x.category || "سایر";
  }
 
- $("saveBtn").textContent="ذخیره تغییرات";
- $("cancelEdit").style.display="block";
+ $("saveBtn").textContent = "ذخیره تغییرات";
+ $("cancelEdit").style.display = "block";
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function deleteTransaction(id){
- if(!confirm("این تراکنش حذف شود؟"))return;
- data=data.filter(x=>String(x.id)!==String(id));
+function deleteTransaction(id) {
+ if(!confirm("این تراکنش حذف شود؟")) return;
+
+ data = data.filter(x=>String(x.id)!==String(id));
  save();
  updateMonths();
  render();
 }
 
-function updateMonths(){
- const old=$("monthFilter").value;
- const months=[...new Set(data.map(x=>monthKey(x.date)).filter(Boolean))].sort().reverse();
+function updateMonths() {
+ const old = $("monthFilter").value;
+ const months = [...new Set(data.map(x=>monthKey(x.date)).filter(Boolean))].sort().reverse();
 
- $("monthFilter").innerHTML='<option value="all">همه ماه‌ها</option>';
+ $("monthFilter").innerHTML = '<option value="all">همه ماه‌ها</option>';
 
  months.forEach(m=>{
-  const o=document.createElement("option");
-  o.value=m;
-  o.textContent=m;
-  $("monthFilter").appendChild(o);
+  const option = document.createElement("option");
+  option.value = m;
+  option.textContent = m;
+  $("monthFilter").appendChild(option);
  });
 
- if(months.includes(old))$("monthFilter").value=old;
+ if(months.includes(old)) $("monthFilter").value = old;
 }
 
-function sum(list){
- return list.reduce((total,x)=>total+Number(x.amount||0),0);
+function sum(list) {
+ return list.reduce((total,x)=>total+Number(x.amount || 0),0);
 }
 
-function escapeHTML(value){
+function escapeHTML(value) {
  return String(value).replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-function render(){
- const selected=$("monthFilter").value;
- const incomes=data.filter(x=>x.kind==="income");
- const expenses=data.filter(x=>x.kind==="expense");
+function render() {
+ const selected = $("monthFilter").value;
 
- const bankBalance=bank=>
-  sum(incomes.filter(x=>normalizeBank(x.bank)===bank))-
+ const incomes = data.filter(x=>x.kind==="income");
+ const expenses = data.filter(x=>x.kind==="expense");
+
+ const bankBalance = bank =>
+  sum(incomes.filter(x=>normalizeBank(x.bank)===bank)) -
   sum(expenses.filter(x=>normalizeBank(x.bank)===bank));
 
- const melli=bankBalance("ملی");
- const saderat=bankBalance("صادرات");
+ const melli = bankBalance("ملی");
+ const saderat = bankBalance("صادرات");
 
- $("melliBalance").textContent=money(melli);
- $("saderatBalance").textContent=money(saderat);
- $("totalBalance").textContent=money(melli+saderat);
+ $("melliBalance").textContent = money(melli);
+ $("saderatBalance").textContent = money(saderat);
+ $("totalBalance").textContent = money(melli+saderat);
 
- const todayISO=jalaliToDate(todayJalali());
- const currentMonth=monthKey(todayISO);
+ const today = todayJalali();
+ const currentMonth = monthKey(today);
 
- $("todayExpense").textContent=money(sum(expenses.filter(x=>x.date===todayISO)));
- $("monthExpense").textContent=money(sum(expenses.filter(x=>monthKey(x.date)===currentMonth)));
- $("allExpense").textContent=money(sum(expenses));
+ $("todayExpense").textContent = money(sum(expenses.filter(x=>x.date===today)));
+ $("monthExpense").textContent = money(sum(expenses.filter(x=>monthKey(x.date)===currentMonth)));
+ $("allExpense").textContent = money(sum(expenses));
 
- const list=selected==="all"
-  ?data
-  :data.filter(x=>monthKey(x.date)===selected);
+ const list = selected === "all"
+  ? data
+  : data.filter(x=>monthKey(x.date)===selected);
 
- const inc=list.filter(x=>x.kind==="income");
- const exp=list.filter(x=>x.kind==="expense");
+ const inc = list.filter(x=>x.kind==="income");
+ const exp = list.filter(x=>x.kind==="expense");
 
- $("monthIncome").textContent=money(sum(inc));
- $("filteredExpense").textContent=money(sum(exp));
+ $("monthIncome").textContent = money(sum(inc));
+ $("filteredExpense").textContent = money(sum(exp));
 
- const mi=sum(inc.filter(x=>normalizeBank(x.bank)==="ملی"));
- const si=sum(inc.filter(x=>normalizeBank(x.bank)==="صادرات"));
+ const mi = sum(inc.filter(x=>normalizeBank(x.bank)==="ملی"));
+ const si = sum(inc.filter(x=>normalizeBank(x.bank)==="صادرات"));
 
- $("melliIncome").textContent=money(mi);
- $("saderatIncome").textContent=money(si);
+ $("melliIncome").textContent = money(mi);
+ $("saderatIncome").textContent = money(si);
 
- const max=Math.max(mi,si,1);
- $("melliBar").style.width=(mi/max*100)+"%";
- $("saderatBar").style.width=(si/max*100)+"%";
+ const max = Math.max(mi,si,1);
+ $("melliBar").style.width = (mi/max*100)+"%";
+ $("saderatBar").style.width = (si/max*100)+"%";
 
- const oldExpenses=expenses.filter(x=>!normalizeBank(x.bank)).length;
+ const oldExpenses = expenses.filter(x=>!normalizeBank(x.bank)).length;
 
- $("legacyNotice").innerHTML=oldExpenses
-  ?'<div class="notice">'+oldExpenses+' هزینه قدیمی بانک پرداخت‌کننده ندارند؛ برای اصلاح، آن‌ها را از تاریخچه ویرایش و بانک مربوط را انتخاب کن.</div>'
-  :"";
+ $("legacyNotice").innerHTML = oldExpenses
+  ? '<div class="notice">'+oldExpenses+' هزینه قدیمی بانک پرداخت‌کننده مشخصی ندارند.</div>'
+  : "";
 
- const sorted=[...list].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const sorted = [...list].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 
- $("transactions").innerHTML="";
+ $("transactions").innerHTML = "";
 
- if(!sorted.length){
-  $("transactions").innerHTML='<div class="empty">تراکنشی ثبت نشده است.</div>';
+ if(!sorted.length) {
+  $("transactions").innerHTML = '<div class="empty">تراکنشی ثبت نشده است.</div>';
   return;
  }
 
  sorted.forEach(x=>{
-  const div=document.createElement("div");
-  div.className="item";
+  const div = document.createElement("div");
+  div.className = "item";
 
-  const bank=normalizeBank(x.bank);
-  const bankName=bank==="ملی"?"بانک ملی":bank==="صادرات"?"بانک صادرات":"بانک نامشخص";
-  const name=x.kind==="income"
-   ?"درآمد - "+bankName
-   :"هزینه - "+(x.category||"سایر")+" - "+bankName;
+  const bank = normalizeBank(x.bank);
+  const bankName = bank==="ملی" ? "بانک ملی" : bank==="صادرات" ? "بانک صادرات" : "بانک نامشخص";
 
-  const amount=(x.kind==="income"?"+ ":"- ")+money(x.amount);
+  const name = x.kind==="income"
+   ? "درآمد - "+bankName
+   : "هزینه - "+(x.category || "سایر")+" - "+bankName;
 
-  div.innerHTML=`
+  const amount = (x.kind==="income" ? "+ " : "- ") + money(x.amount);
+
+  div.innerHTML = `
    <div class="itemtop">
     <strong>${escapeHTML(name)}</strong>
     <strong class="${x.kind==="income"?"green":"red"}">${amount}</strong>
    </div>
-   <small>${escapeHTML(dateToJalali(x.date))}${x.note?" | "+escapeHTML(x.note):""}</small>
+   <small>${escapeHTML(x.date || "")}${x.note ? " | "+escapeHTML(x.note) : ""}</small>
    <div class="actions">
-    <button class="edit" onclick="editTransaction('${String(x.id).replace(/'/g,"")}')">ویرایش</button>
-    <button class="delete" onclick="deleteTransaction('${String(x.id).replace(/'/g,"")}')">حذف</button>
+    <button class="edit">ویرایش</button>
+    <button class="delete">حذف</button>
    </div>`;
+
+  div.querySelector(".edit").addEventListener("click",()=>editTransaction(x.id));
+  div.querySelector(".delete").addEventListener("click",()=>deleteTransaction(x.id));
 
   $("transactions").appendChild(div);
  });
 }
 
-$("date").value=todayJalali();
+function updateConnection() {
+ $("connectionStatus").textContent = navigator.onLine
+  ? "اتصال اینترنت برقرار است"
+  : "حالت آفلاین";
+}
+
+window.addEventListener("online",updateConnection);
+window.addEventListener("offline",updateConnection);
+
+if("serviceWorker" in navigator) {
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js")
+   .then(()=>console.log("Service Worker registered"))
+   .catch(error=>console.error("Service Worker error:",error));
+ });
+}
+
+$("date").value = todayJalali();
+updateConnection();
 updateMonths();
 render();
 </script>
- 
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("Offline mode enabled"))
-      .catch(error => console.error("SW error:", error));
-  });
-}
-</script>
 </body>
 </html>
-https://github.com/king-cha/hesabdar-personal
